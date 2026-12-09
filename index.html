@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketPulse — LSTM Stock Forecast &amp; Anomaly Detector</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="minimal-header">
+    <div class="brand">
+      <img src="/favicon.svg" alt="MarketPulse" width="24" height="24" />
+      <span>MarketPulse</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="center-wrap">
+      <h1 class="hero-title">Analyze stock trends &amp; market anomalies</h1>
+
+      <div class="prompt-box">
+        <div class="input-row">
+          <input
+            id="tickerInput"
+            type="text"
+            placeholder="Enter S&P 500 ticker (e.g. AAPL, NVDA, MSFT) or upload CSV..."
+            autocomplete="off"
+          />
+          <button id="runBtn" class="send-btn" type="button" aria-label="Analyze stock">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="prompt-toolbar">
+          <div class="toolbar-left">
+            <button class="icon-btn ticker-chip" data-ticker="AAPL" type="button">AAPL</button>
+            <button class="icon-btn ticker-chip" data-ticker="NVDA" type="button">NVDA</button>
+            <button class="icon-btn ticker-chip" data-ticker="MSFT" type="button">MSFT</button>
+            <button class="icon-btn ticker-chip" data-ticker="AMZN" type="button">AMZN</button>
+            <label class="icon-btn" for="csvUpload" title="Upload CSV with date,close,volume columns">
+              <span>&#8593; Upload CSV</span>
+              <input id="csvUpload" type="file" accept=".csv" hidden />
+            </label>
+          </div>
+          <span id="statusText" class="hint-text"></span>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden"></div>
+
+      <div id="resultCard" class="response-card hidden">
+        <div class="top-row">
+          <div>
+            <div class="title-line">
+              <span id="stockTitle" class="stock-title">Apple Inc. (AAPL)</span>
+              <span id="sectorBadge" class="badge">Technology</span>
+            </div>
+            <p id="modelSub" class="sub-text">2-Layer Stacked LSTM (60-day sequence window)</p>
+          </div>
+
+          <div class="toolbar-left">
+            <button id="saveCardBtn" class="icon-btn" type="button">Save Report</button>
+            <button id="resetBtn" class="icon-btn" type="button">+ Check Another</button>
+          </div>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-item">
+            <span class="metric-label">R&sup2; FIT SCORE</span>
+            <span id="r2Val" class="metric-val accent">0.9198</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">MAE ERROR</span>
+            <span id="maeVal" class="metric-val">$2.53</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">RMSE</span>
+            <span id="rmseVal" class="metric-val">$3.30</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">ANOMALIES</span>
+            <span id="anomalyCountVal" class="metric-val warn">0</span>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <canvas id="priceChart"></canvas>
+        </div>
+
+        <div class="section-block">
+          <div class="section-head"><span>Detected Price &amp; Volume Anomalies (&ge; 2.3&sigma; / Volume Spike)</span></div>
+          <div id="anomalyTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
